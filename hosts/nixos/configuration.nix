@@ -116,7 +116,6 @@
     "electron-19.1.9"
     "ventoy-1.1.07"
   ];
-  
 
   nix = {
     settings = {
@@ -143,10 +142,7 @@
       # Avoid copying unecessary stuff over SSH
       builders-use-substitutes = true;
 
-      builders = lib.mkForce [
-        "ssh://ktu@hetzarm.vedenemo.dev aarch64-linux /home/ktu/.ssh/id_ed25519 40 1 nixos-test,benchmark,big-parallel,kvm - -"
-        "ssh://ktu@builder.vedenemo.dev x86_64-linux /home/ktu/.ssh/id_ed25519 48 1 nixos-test,benchmark,big-parallel,kvm - -"
-      ];
+      builders = lib.mkForce "ssh://ktu@hetzarm.vedenemo.dev aarch64-linux /home/ktu/.ssh/id_ed25519 40 1 nixos-test,benchmark,big-parallel,kvm - -; ssh://ktu@builder.vedenemo.dev x86_64-linux /home/ktu/.ssh/id_ed25519 48 1 nixos-test,benchmark,big-parallel,kvm - -";
     };
   };
 
@@ -176,10 +172,12 @@
      slack
      sticky                     # Sticky notes
      chromium
+     google-chrome
      solaar                     # Logitech MX keys configuration SW
      vscode                     # Visual Studio Code, unfree
      codex
      nodejs                     # nodejs enabled for installing the latest and greatest codex
+     bubblewrap                 # Codex needs this one
      unixtools.xxd              # xxd tool is needed in the Ghaf build signature verifications process
      python3                    # Python3 is needed in the Ghaf build signature verifications process
      openssl                    # Openssl is needed in the Ghaf build signature verifications process
@@ -191,7 +189,13 @@
      xdiskusage                 # Disk usage visualization with GUI
      libreoffice                # Open source office suite for editing documents offline
      drawio                     # Draw diagrams
+     oras                       # Distribute artifacts across OCI registries with ease
+     jq                         # Lightweight and flexible command-line JSON processor
+     gum                        # Tasty Bubble Gum for your shell
   ];
+
+  # The PIV enrollment and PAM modules access YubiKeys through PC/SC.
+  services.pcscd.enable = true;
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
